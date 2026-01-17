@@ -1,2 +1,4 @@
 *.pt
 .env
+gpt1_test/
+__pycache__/
