@@ -1,6 +1,9 @@
 # GPT-1 Implementation from Scratch
 
-This is my attempt at implementign a PyTorch version of GPT-1 (Generative Pre-trained Transformer) from scratch, based on the original paper "Improving Language Understanding by Generative Pre-Training" by OpenAI.
+This is my attempt at implementing a PyTorch version of GPT-1 (Generative Pre-trained Transformer) from scratch, based on the original paper "Improving Language Understanding by Generative Pre-Training" by OpenAI.
+
+# Note:
+I am not a researcher nor is my implementation perfect. I am just testing out and understanding how it works.
 
 ## Overview
 
@@ -34,6 +37,7 @@ The implementation follows the GPT-1 specifications:
 └── notebook/
     ├── training_with_prebuilt_tokenizer.ipynb  # Training script
     ├── testing_sublayers.ipynb                # Testing and validation
+    ├── testing_eval.ipynb                     # Comprehensive evaluation on multiple benchmarks
     └── *.pt                                   # Model checkpoints
 ```
 
@@ -114,18 +118,56 @@ The training notebook (`training_with_prebuilt_tokenizer.ipynb`) includes:
 - **Dropout**: 0.1
 - **Model size**: 2 decoder layers (configurable)
 
+## Evaluation
+
+The evaluation notebook (`testing_eval.ipynb`) provides comprehensive evaluation on multiple benchmarks:
+
+### Evaluation Metrics
+- **Perplexity**: Measures how well the model predicts the next token (lower is better)
+- **Cross-entropy loss**: Direct loss metric
+- **Next token prediction accuracy**: Top-1 and Top-5 accuracy for token prediction
+- **Qualitative text generation**: Sample text generation for manual inspection
+
+### Benchmarks Evaluated
+
+1. **Open-Phi Textbooks Dataset**
+   - Evaluation on held-out test set from training data
+   - Measures in-domain performance
+   - 80/20 train/test split
+
+2. **WikiText-2 Benchmark**
+   - Standard language modeling benchmark
+   - Provides comparison to published GPT-1 results (~40.9 perplexity for full 12-layer model)
+   - Evaluates on both validation and test splits
+
+3. **HellaSwag Benchmark**
+   - Commonsense reasoning benchmark
+   - Zero-shot evaluation (no fine-tuning required)
+   - Multiple-choice task: model selects best continuation from 4 options
+   - Original GPT-1 achieved ~78.9% accuracy (zero-shot)
+
+### Evaluation Features
+- Multi-checkpoint evaluation (epochs 0, 30, 60, 90, 120)
+- Visualization of results over training epochs
+- Comparison to original GPT-1 performance where applicable
+
 ## Notes
 
 - The current implementation does not include weight tying between the embedding and output layers (as noted in the code comments)
 - The model follows the original GPT-1 paper specifications closely
 - Checkpoints are saved during training for model persistence
+- Evaluation includes both in-domain (open-phi) and out-of-domain (WikiText-2, HellaSwag) benchmarks
+- The 2-layer model will have higher perplexity than the full 12-layer GPT-1, which is expected given the smaller model size
 
 ## Requirements
 
 - PyTorch
 - Transformers (Hugging Face)
+- Datasets (Hugging Face)
 - NumPy
+- Pandas
 - Matplotlib
+- tqdm
 - Jupyter Notebook
 
 ## References
