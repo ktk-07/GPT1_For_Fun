@@ -159,6 +159,10 @@ The evaluation notebook (`testing_eval.ipynb`) provides comprehensive evaluation
 - Evaluation includes both in-domain (open-phi) and out-of-domain (WikiText-2, HellaSwag) benchmarks
 - The 2-layer model will have higher perplexity than the full 12-layer GPT-1, which is expected given the smaller model size
 
+## Quick Start
+
+See [SETUP.md](SETUP.md) for detailed installation and setup instructions.
+
 ## Requirements
 
 - PyTorch
@@ -169,6 +173,8 @@ The evaluation notebook (`testing_eval.ipynb`) provides comprehensive evaluation
 - Matplotlib
 - tqdm
 - Jupyter Notebook
+
+See `requirements.txt` for a complete list of dependencies.
 
 ## References
 
